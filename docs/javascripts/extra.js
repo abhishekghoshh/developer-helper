@@ -646,6 +646,318 @@ function hostFromLink(link) {
     }
 }
 
+(function initGlobalFontScale() {
+    const STORAGE_KEY = 'dh-font-scale';
+    const MIN_SCALE = 0.8;
+    const MAX_SCALE = 1.6;
+    const STEP = 0.1;
+    const DEFAULT_SCALE = 1;
+
+    const readStoredScale = () => {
+        try {
+            const raw = window.localStorage.getItem(STORAGE_KEY);
+            const value = parseFloat(raw);
+            if (Number.isFinite(value)) {
+                return Math.min(MAX_SCALE, Math.max(MIN_SCALE, value));
+            }
+        } catch (err) {
+            // ignore
+        }
+        return DEFAULT_SCALE;
+    };
+
+    const applyScale = (scale) => {
+        document.documentElement.style.setProperty('--dh-font-scale', scale);
+        const label = document.querySelector('.dh-font-scale-label');
+        if (label) {
+            label.textContent = `${Math.round(scale * 100)}%`;
+        }
+    };
+
+    const persistScale = (scale) => {
+        try {
+            window.localStorage.setItem(STORAGE_KEY, String(scale));
+        } catch (err) {
+            // ignore
+        }
+    };
+
+    let scale = readStoredScale();
+
+    const setScale = (next) => {
+        scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Math.round(next * 100) / 100));
+        applyScale(scale);
+        persistScale(scale);
+    };
+
+    const ensureWidget = () => {
+        if (document.querySelector('.dh-font-widget')) {
+            applyScale(scale);
+            return;
+        }
+
+        const widget = document.createElement('div');
+        widget.className = 'dh-font-widget';
+        widget.setAttribute('role', 'group');
+        widget.setAttribute('aria-label', 'Font size controls');
+
+        const minus = document.createElement('button');
+        minus.type = 'button';
+        minus.textContent = '−';
+        minus.setAttribute('aria-label', 'Decrease font size');
+        minus.addEventListener('click', () => setScale(scale - STEP));
+
+        const label = document.createElement('button');
+        label.type = 'button';
+        label.className = 'dh-font-scale-label';
+        label.setAttribute('aria-label', 'Reset font size');
+        label.setAttribute('title', 'Reset font size');
+        label.addEventListener('click', () => setScale(DEFAULT_SCALE));
+
+        const plus = document.createElement('button');
+        plus.type = 'button';
+        plus.textContent = '+';
+        plus.setAttribute('aria-label', 'Increase font size');
+        plus.addEventListener('click', () => setScale(scale + STEP));
+
+        widget.appendChild(minus);
+        widget.appendChild(label);
+        widget.appendChild(plus);
+        document.body.appendChild(widget);
+        applyScale(scale);
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', ensureWidget, { once: true });
+    } else {
+        ensureWidget();
+    }
+    document.addEventListener('navigation:complete', ensureWidget);
+})();
+
+(function initSidebarResizers() {
+    const NAV_KEY = 'dh-nav-width-rem';
+    const TOC_KEY = 'dh-toc-width-rem';
+    const MIN_REM = 8;
+    const MAX_REM = 28;
+    const DEFAULT_REM = 12.1;
+
+    const readStoredRem = (key) => {
+        try {
+            const value = parseFloat(window.localStorage.getItem(key));
+            if (Number.isFinite(value)) {
+                return Math.min(MAX_REM, Math.max(MIN_REM, value));
+            }
+        } catch (err) {
+            // ignore
+        }
+        return DEFAULT_REM;
+    };
+
+    const persistRem = (key, value) => {
+        try {
+            window.localStorage.setItem(key, String(value));
+        } catch (err) {
+            // ignore
+        }
+    };
+
+    const remToPx = (rem) => rem * parseFloat(getComputedStyle(document.documentElement).fontSize || '16');
+
+    const applyWidths = (navRem, tocRem) => {
+        document.documentElement.style.setProperty('--dh-nav-width', `${navRem}rem`);
+        document.documentElement.style.setProperty('--dh-toc-width', `${tocRem}rem`);
+    };
+
+    let navRem = readStoredRem(NAV_KEY);
+    let tocRem = readStoredRem(TOC_KEY);
+    applyWidths(navRem, tocRem);
+
+    const handles = new Set();
+
+    const detachHandles = () => {
+        for (const handle of handles) {
+            handle.remove();
+        }
+        handles.clear();
+    };
+
+    const isRtl = () => getComputedStyle(document.body).direction === 'rtl';
+    const isDesktop = () => window.matchMedia('(min-width: 76.25em)').matches;
+
+    const sidebarVisible = (sidebar) => {
+        if (!sidebar || sidebar.hasAttribute('hidden')) {
+            return false;
+        }
+        const style = getComputedStyle(sidebar);
+        if (style.display === 'none' || style.visibility === 'hidden') {
+            return false;
+        }
+        return sidebar.getBoundingClientRect().width > 0;
+    };
+
+    const positionHandle = (handle, edgeRect) => {
+        handle.style.height = `${edgeRect.height}px`;
+        handle.style.transform = `translate(${edgeRect.left}px, ${edgeRect.top}px)`;
+    };
+
+    const refreshPositions = () => {
+        for (const handle of handles) {
+            const target = handle.dhTarget;
+            if (!target || !target.isConnected || !sidebarVisible(target)) {
+                handle.style.display = 'none';
+                continue;
+            }
+            const rtl = isRtl();
+            const rect = target.getBoundingClientRect();
+            const x = handle.dhSide === 'nav' ? (rtl ? rect.left : rect.right) : (rtl ? rect.right : rect.left);
+            handle.style.display = 'block';
+            positionHandle(handle, { left: x, top: rect.top + window.scrollY, height: rect.height });
+        }
+    };
+
+    const makeHandle = (side, label) => {
+        const handle = document.createElement('div');
+        handle.className = `dh-resize-handle dh-resize-handle--${side}`;
+        handle.setAttribute('role', 'separator');
+        handle.setAttribute('aria-orientation', 'vertical');
+        handle.setAttribute('aria-label', label);
+        handle.tabIndex = 0;
+        handle.dhSide = side;
+        document.body.appendChild(handle);
+        handles.add(handle);
+
+        const isNav = side === 'nav';
+        const getValue = () => (isNav ? navRem : tocRem);
+        const commit = (next) => {
+            const clamped = Math.min(MAX_REM, Math.max(MIN_REM, Math.round(next * 10) / 10));
+            if (isNav) {
+                navRem = clamped;
+                persistRem(NAV_KEY, clamped);
+            } else {
+                tocRem = clamped;
+                persistRem(TOC_KEY, clamped);
+            }
+            applyWidths(navRem, tocRem);
+            refreshPositions();
+        };
+
+        handle.addEventListener('keydown', (event) => {
+            const step = event.shiftKey ? 1 : 0.5;
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                const delta = isRtl() ? step : -step;
+                commit(getValue() + (isNav ? delta : -delta));
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                const delta = isRtl() ? -step : step;
+                commit(getValue() + (isNav ? delta : -delta));
+            } else if (event.key === 'Home') {
+                event.preventDefault();
+                commit(MIN_REM);
+            } else if (event.key === 'End') {
+                event.preventDefault();
+                commit(MAX_REM);
+            } else if (event.key.toLowerCase() === 'r' || event.key === '0') {
+                event.preventDefault();
+                commit(DEFAULT_REM);
+            }
+        });
+
+        handle.addEventListener('pointerdown', (event) => {
+            const target = handle.dhTarget;
+            if (!target) {
+                return;
+            }
+            event.preventDefault();
+            event.stopPropagation();
+            const startX = event.clientX;
+            const startRem = getValue();
+            const rtl = isRtl();
+            const sign = (isNav ? 1 : -1) * (rtl ? -1 : 1);
+            handle.classList.add('dh-resizing');
+            document.body.classList.add('dh-resizing');
+            try {
+                handle.setPointerCapture(event.pointerId);
+            } catch (err) {
+                // ignore
+            }
+
+            const onMove = (moveEvent) => {
+                const dx = moveEvent.clientX - startX;
+                const dxRem = dx / remToPx(1);
+                commit(startRem + sign * dxRem);
+            };
+
+            const onUp = () => {
+                handle.classList.remove('dh-resizing');
+                document.body.classList.remove('dh-resizing');
+                handle.removeEventListener('pointermove', onMove);
+                handle.removeEventListener('pointerup', onUp);
+                handle.removeEventListener('pointercancel', onUp);
+            };
+
+            handle.addEventListener('pointermove', onMove);
+            handle.addEventListener('pointerup', onUp);
+            handle.addEventListener('pointercancel', onUp);
+        });
+
+        handle.addEventListener('dblclick', () => commit(DEFAULT_REM));
+
+        return handle;
+    };
+
+    const navHandle = makeHandle('nav', 'Resize navigation sidebar. Arrow keys adjust, R resets.');
+    const tocHandle = makeHandle('toc', 'Resize table of contents sidebar. Arrow keys adjust, R resets.');
+
+    const bindTargets = () => {
+        detachHandles();
+        handles.add(navHandle);
+        handles.add(tocHandle);
+        document.body.appendChild(navHandle);
+        document.body.appendChild(tocHandle);
+        navHandle.dhTarget = document.querySelector('.md-sidebar--primary');
+        tocHandle.dhTarget = document.querySelector('.md-sidebar--secondary');
+        refreshPositions();
+    };
+
+    bindTargets();
+
+    let refreshQueued = false;
+    const queueRefresh = () => {
+        if (refreshQueued) {
+            return;
+        }
+        refreshQueued = true;
+        requestAnimationFrame(() => {
+            refreshQueued = false;
+            refreshPositions();
+        });
+    };
+
+    window.addEventListener('scroll', queueRefresh, { passive: true });
+    window.addEventListener('resize', () => {
+        if (!isDesktop()) {
+            navHandle.style.display = 'none';
+            tocHandle.style.display = 'none';
+            return;
+        }
+        queueRefresh();
+    });
+    document.addEventListener('navigation:complete', () => {
+        applyWidths(navRem, tocRem);
+        bindTargets();
+    });
+    if (document.body) {
+        new MutationObserver(queueRefresh).observe(document.body, { attributes: true, attributeFilter: ['dir'] });
+    }
+    setInterval(() => {
+        if (isDesktop()) {
+            queueRefresh();
+        }
+    }, 1000);
+})();
+
 function isYouTubeLink(url) {
     const host = url.hostname.replace(/^www\./, '').toLowerCase();
     return host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtu.be';

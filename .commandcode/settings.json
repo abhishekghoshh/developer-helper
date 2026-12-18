@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Shell(docker:*)"
+      "Shell(docker:*)",
+      "Shell(python -m mkdocs build --strict 2 >& 1)",
+      "Shell(python3 -m mkdocs build --strict 2 >& 1)",
+      "Shell(node --check docs/javascripts/extra.js)"
     ],
     "deny": [],
     "defaultMode": "default"

@@ -7,7 +7,84 @@ Electronics fundamentals (gates, circuits, storage internals) into a single begi
 path. No prior hardware background is assumed; every abstraction is tied back to code you can
 measure.
 
-## How to Use This Guide
+## Youtube
+
+### Essential Videos
+
+- [Exploring How Computers Work](https://www.youtube.com/watch?v=QZwneRb-zqA)
+- [How a CPU Works in 100 Seconds // Apple Silicon M1 vs Intel i9](https://www.youtube.com/watch?v=vqs_0W-MSB0)
+- [CPU vs GPU vs TPU vs DPU vs QPU](https://www.youtube.com/watch?v=r5NQecwZs1A)
+- [COMPUTER SCIENCE explained in 17 Minutes](https://www.youtube.com/watch?v=CxGSnA-RTsA)
+
+### Single Videos
+
+- [unlock the lowest levels of coding](https://www.youtube.com/watch?v=97i2BAUw5Xc)
+- [My 2 Year Journey of Learning C, in 9 minutes](https://www.youtube.com/watch?v=lMvFWKHhVZ0)
+- [2 Years Of Learning C | Prime Reacts](https://www.youtube.com/watch?v=8vQtUleZykQ)
+- [10 years of embedded coding in 10 minutes](https://www.youtube.com/watch?v=i2ypCsB93gM)
+- [X86 Needs To Die](https://www.youtube.com/watch?v=xCBrtopAG80)
+
+### Complex topics
+
+- [I made the same game in Assembly, C and C++](https://www.youtube.com/watch?v=2eeXj-ck9VA)
+- [LLVM in 100 Seconds](https://www.youtube.com/watch?v=BT2Cv-Tjq7Q)
+- [i wrote my own memory allocator in C to prove a point](https://www.youtube.com/watch?v=CulF4YQt6zA)
+
+## Playlists and Channels
+
+### Interpreter
+
+- [Creating a Compiler](https://www.youtube.com/playlist?list=PLUDlas_Zy_qC7c5tCgTMYq2idyyT241qs)
+
+### Playlists
+
+- [Handmade Hero Complete](https://www.youtube.com/playlist?list=PLnuhp3Xd9PYTt6svyQPyRO_AAuMWGxPzU)
+
+- [Mr. 4th Programming](https://www.youtube.com/@Mr4thProgramming)
+- [Base](https://www.youtube.com/playlist?list=PLT6InxK-XQvNKTyLXk6H6KKy12UYS_KDL)
+- [OS](https://www.youtube.com/playlist?list=PLT6InxK-XQvPV1_4wzNZVn1br7eSt4-kH)
+- [x64 Practice](https://www.youtube.com/playlist?list=PLT6InxK-XQvMb8NUTAnnr3GyWjtPhUvuA)
+- [Graphics](https://www.youtube.com/playlist?list=PLT6InxK-XQvNKhnBT_nYydBfR9xpfV0XY)
+- [Graphics 2](https://www.youtube.com/playlist?list=PLT6InxK-XQvPYA_HLUozeyPGTjwcvYsBj)
+
+### Channels
+
+- [Low Level Learning](https://www.youtube.com/@LowLevelLearning/playlists)
+- [Tech With Nikola](https://www.youtube.com/@TechWithNikola/videos)
+- [Jacob Sorber](https://www.youtube.com/@JacobSorber/playlists)
+- [Data Structures](https://www.youtube.com/playlist?list=PL9IEJIKnBJjFiudyP6wSXmykrn67Ykqib)
+- [3Blue1Brown](https://www.youtube.com/@3blue1brown/playlists)
+- [mycodeschool](https://www.youtube.com/@mycodeschool/playlists)
+
+## Reading Library
+
+### Blogs
+
+- [What Every Programmer Should Know About Memory](https://people.freebsd.org/~lstewart/articles/cpumemory.pdf)
+- [cpu.land](https://cpu.land/the-basics)
+
+### Books
+
+- [Crafting Interpreters](https://craftinginterpreters.com/contents.html) **book for building interpreter in C/Java**
+- [Writing An Interpreter In Go](https://edu.anarcho-copy.org/Programming%20Languages/Go/writing%20an%20INTERPRETER%20in%20go.pdf) **check your drive**
+- [Writing A Compiler In Go]() **check your drive**
+- [handmade.network](https://handmade.network/)
+
+## Projects
+
+### Project using low level programming
+
+- [c-codebase](https://github.com/PixelRifts/c-codebase)
+- [Rift](https://github.com/PixelRifts/Rift/tree/v1)
+- [Indie-Toolbox](https://github.com/Indie-Toolbox/Indie-Toolbox)
+- [graphit](https://voxelrifts.itch.io/graphit)
+- [multieditor](https://handmade.network/p/292/multieditor/)
+
+## Theory
+
+Theory starts here. Watch Essential Videos under Youtube first, then work through the parts below in order; use Reading Library, Playlists and Channels, and Projects above as reference along the way.
+
+### How to Use This Guide
 
 - **Software engineer fast path:** Parts 1, 4, 7, 9, 12 through 15, and 17.
 - **Interview path:** read each part's interview block, then drill Part 22 end to end.
@@ -25,9 +102,8 @@ flowchart TD
     MEM --> SYS["Buses, I/O, motherboard"]
 ```
 
-## Table of Contents
+### Table of Contents
 
-- [Part 0. Learning Resources](#part-0-learning-resources)
 - [Part 1. Introduction to Digital Electronics](#part-1-introduction-to-digital-electronics)
 - [Part 2. Logic Gates and Boolean Algebra](#part-2-logic-gates-and-boolean-algebra)
 - [Part 3. Digital Circuits](#part-3-digital-circuits)
@@ -50,86 +126,6 @@ flowchart TD
 - [Part 20. End-to-End Walkthroughs](#part-20-end-to-end-walkthroughs)
 - [Part 21. Cheat Sheet and Misconceptions](#part-21-cheat-sheet-and-misconceptions)
 - [Part 22. Final Interview Drill](#part-22-final-interview-drill)
-
-## Part 0. Learning Resources
-
-Curated videos, reading, and projects. Watch the essentials first, then use the rest as reference
-while working through the theory parts.
-
-### 0.1 Essential Videos
-- [Exploring How Computers Work](https://www.youtube.com/watch?v=QZwneRb-zqA)
-- [How a CPU Works in 100 Seconds // Apple Silicon M1 vs Intel i9](https://www.youtube.com/watch?v=vqs_0W-MSB0)
-- [CPU vs GPU vs TPU vs DPU vs QPU](https://www.youtube.com/watch?v=r5NQecwZs1A)
-- [COMPUTER SCIENCE explained in 17 Minutes](https://www.youtube.com/watch?v=CxGSnA-RTsA)
-
-### 0.2 Reading Library Blogs Books and Projects
-
-#### Blogs
-
-- [What Every Programmer Should Know About Memory](https://people.freebsd.org/~lstewart/articles/cpumemory.pdf)
-- [cpu.land](https://cpu.land/the-basics)
-
-
-#### Books
-
-- [Crafting Interpreters](https://craftinginterpreters.com/contents.html) **book for building interpreter in C/Java**
-- [Writing An Interpreter In Go](https://edu.anarcho-copy.org/Programming%20Languages/Go/writing%20an%20INTERPRETER%20in%20go.pdf) **check your drive**
-- [Writing A Compiler In Go]() **check your drive**
-- [handmade.network](https://handmade.network/)
-
-#### Project using low level programming
-
-- [c-codebase](https://github.com/PixelRifts/c-codebase)
-- [Rift](https://github.com/PixelRifts/Rift/tree/v1)
-- [Indie-Toolbox](https://github.com/Indie-Toolbox/Indie-Toolbox)
-- [graphit](https://voxelrifts.itch.io/graphit)
-- [multieditor](https://handmade.network/p/292/multieditor/)
-
-### 0.3 Video Deep Dives Playlists and Channels
-
-#### Interpreter
-
-- [Creating a Compiler](https://www.youtube.com/playlist?list=PLUDlas_Zy_qC7c5tCgTMYq2idyyT241qs)
-
-
-#### Single Videos
-
-- [unlock the lowest levels of coding](https://www.youtube.com/watch?v=97i2BAUw5Xc)
-- [My 2 Year Journey of Learning C, in 9 minutes](https://www.youtube.com/watch?v=lMvFWKHhVZ0)
-- [2 Years Of Learning C | Prime Reacts](https://www.youtube.com/watch?v=8vQtUleZykQ)
-- [10 years of embedded coding in 10 minutes](https://www.youtube.com/watch?v=i2ypCsB93gM)
-- [X86 Needs To Die](https://www.youtube.com/watch?v=xCBrtopAG80)
-
-
-
-#### Playlists
-
-- [Handmade Hero Complete](https://www.youtube.com/playlist?list=PLnuhp3Xd9PYTt6svyQPyRO_AAuMWGxPzU)
-
-- [Mr. 4th Programming](https://www.youtube.com/@Mr4thProgramming)
-- [Base](https://www.youtube.com/playlist?list=PLT6InxK-XQvNKTyLXk6H6KKy12UYS_KDL)
-- [OS](https://www.youtube.com/playlist?list=PLT6InxK-XQvPV1_4wzNZVn1br7eSt4-kH)
-- [x64 Practice](https://www.youtube.com/playlist?list=PLT6InxK-XQvMb8NUTAnnr3GyWjtPhUvuA)
-- [Graphics](https://www.youtube.com/playlist?list=PLT6InxK-XQvNKhnBT_nYydBfR9xpfV0XY)
-- [Graphics 2](https://www.youtube.com/playlist?list=PLT6InxK-XQvPYA_HLUozeyPGTjwcvYsBj)
-
-
-
-#### Complex topics
-
-- [I made the same game in Assembly, C and C++](https://www.youtube.com/watch?v=2eeXj-ck9VA)
-- [LLVM in 100 Seconds](https://www.youtube.com/watch?v=BT2Cv-Tjq7Q)
-- [i wrote my own memory allocator in C to prove a point](https://www.youtube.com/watch?v=CulF4YQt6zA)
-
-
-#### Channels
-
-- [Low Level Learning](https://www.youtube.com/@LowLevelLearning/playlists)
-- [Tech With Nikola](https://www.youtube.com/@TechWithNikola/videos)
-- [Jacob Sorber](https://www.youtube.com/@JacobSorber/playlists)
-- [Data Structures](https://www.youtube.com/playlist?list=PL9IEJIKnBJjFiudyP6wSXmykrn67Ykqib)
-- [3Blue1Brown](https://www.youtube.com/@3blue1brown/playlists)
-- [mycodeschool](https://www.youtube.com/@mycodeschool/playlists)
 
 ## Part 1. Introduction to Digital Electronics
 
