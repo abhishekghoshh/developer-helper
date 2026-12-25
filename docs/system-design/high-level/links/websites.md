@@ -24,6 +24,7 @@
 - [The System Design Newsletter](https://newsletter.systemdesign.one/archive?sort=top)
 - [Hacking Scale by Better Stack](https://newsletter.betterstack.com/archive)
 - [System Design Classroom](https://newsletter.systemdesignclassroom.com/archive)
+- [The Coding Gopher](https://thecodinggopher.substack.com/archive)
 
 - [eraser.io/decision-node](https://www.eraser.io/decision-node)
 
